@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💕</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #fbc2eb, #fad0c4);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: #fff;
+        width: 380px;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .emoji {
+        font-size: 60px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        border: none;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #yes {
+        background: #ff5e8e;
+        color: white;
+        padding: 14px 38px;
+        font-size: 18px;
+    }
+
+    #no {
+        background: #7c5cff;
+        color: white;
+        padding: 8px 20px;
+        font-size: 14px;
+        position: absolute;   /* free to move */
+        z-index: 5;
+    }
+
+    .shy-text {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #888;
+    }
+
+    #gif {
+        display: none;
+        margin-top: 20px;
+    }
+
+    img {
+        width: 200px;
+        border-radius: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="emoji">🐱💕</div>
+
+    <h2>Ammu will you be my Valentine?</h2>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+    </div>
+
+    <div class="shy-text">No ninak oru option alla </div>
+
+    <div id="gif">
+        <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+    </div>
+</div>
+
+<!-- NO starts outside card but will be placed next to Yes -->
+<button id="no">No</button>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const gif = document.getElementById("gif");
+
+    // ✅ Place "No" next to "Yes" AFTER layout is ready
+    function placeNoNextToYes() {
+        const yesRect = yesBtn.getBoundingClientRect();
+        noBtn.style.left = yesRect.right + 15 + "px";
+        noBtn.style.top = yesRect.top + "px";
+    }
+
+    // Wait for layout
+    window.addEventListener("load", placeNoNextToYes);
+    window.addEventListener("resize", placeNoNextToYes);
+
+    function moveNoAnywhere() {
+        const padding = 20;
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // 🔥 Detect approach BEFORE hover
+    document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        const distance = Math.hypot(e.clientX - cx, e.clientY - cy);
+
+        if (distance < 120) {
+            moveNoAnywhere();
+        }
+    });
+
+    yesBtn.addEventListener("click", () => {
+        gif.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
